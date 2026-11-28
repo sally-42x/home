@@ -1,7 +1,3 @@
-
-<?php
-session_start();
-?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,7 +20,48 @@ session_start();
 </head>
 <body class="katalog">
 
-    <?php include "header.html"; ?>
+    
+<header>
+    <div class="header-zero">
+        <menu>
+            <a href="">О нас</a>
+            <a href="">Рецепты</a>
+            <a href="">Контакты</a>
+        </menu>
+    </div>
+    <div class="header-one">
+        <div class="logog">
+            <div class="olen">
+            <img src="img/logo.png" alt="ОЛЕНЬ">
+            </div>
+            <a href="katalog.php" class="logo">Viande</a>
+        </div>
+
+        <!--<div class="katal-btn">
+            <button type="button">Каталог</button>
+        </div> -->
+        
+        <div class="hohh">
+            <span>Продажа стейков с доставкой по всему миру</span>
+            <span class="telefon">Ежедневно с 10:00 до 22:00</span>
+        </div>
+
+        <div class="chtyki">
+           <!-- <a href=""><img src="" alt="корзина"></a> -->
+           <a href="profile.php"><img src="img/profile.png" alt="профиль"></a>
+        </div>
+        
+        <div class="three-header">
+        <a href="" class="account"></a>
+        <a href="" class="korzina"></a>
+    </div>
+    </div>
+    <div class="header-two">
+        
+    </div>
+
+    
+</header>
 
 
     <!-- 1. Нарезанный стейк на доске -->

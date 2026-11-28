@@ -24,7 +24,7 @@ body::before{
     content:""; position:fixed; inset:0; pointer-events:none;
     background:radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.85) 100%);
 }
-
+ 
 /* ---------- обычный на вид профиль ---------- */
 .profile{
     position:relative; width:100%; max-width:440px; text-align:center;
@@ -64,7 +64,7 @@ body::before{
     display:inline-block; margin-top:22px; color:#e8d98a; text-decoration:none;
     border-bottom:1px solid rgba(232,217,138,.35); font-size:16px;
 }
-
+ 
 /* ---------- СКРИМЕР ---------- */
 #scare{
     position:fixed; inset:0; z-index:9999; display:none;
@@ -109,7 +109,7 @@ body::before{
     padding:12px 26px; text-decoration:none; cursor:pointer; transition:.3s;
 }
 .after a:hover, .after button:hover{ color:#fff; border-color:var(--blood-bright); background:var(--blood); }
-
+ 
 /* без анимаций, если человек так настроил систему */
 @media (prefers-reduced-motion: reduce){
     .face{ animation:none; transform:scale(1.1); }
@@ -118,7 +118,7 @@ body::before{
 </style>
 </head>
 <body>
-
+ 
 <div class="profile">
     <div class="avatar">☠</div>
     <h1>Профиль</h1>
@@ -128,7 +128,7 @@ body::before{
     <button class="btn" id="go" type="button">Мои заказы</button>
     <a class="back" href="index.html">← В меню</a>
 </div>
-
+ 
 <!-- сам скример -->
 <div id="scare" aria-hidden="true">
     <!-- своё фото: положите scream.jpg рядом, иначе рисуется встроенная рожа -->
@@ -189,23 +189,23 @@ body::before{
         <path d="M172 462 C170 480 176 492 172 504" stroke="#8a0303" stroke-width="6" stroke-linecap="round" fill="none"/>
     </svg>
     <div id="flash"></div>
-
+ 
     <div class="after">
         <h2>Приятного аппетита</h2>
         <a href="index.html">Вернуться в меню</a>
         <button type="button" id="again">Ещё раз</button>
     </div>
 </div>
-
+ 
 <script>
 var pic = document.getElementById('pic');
 var svgface = document.getElementById('svgface');
 var scare = document.getElementById('scare');
 var fired = false, endTimer = null, mp3 = null, ctx = null;
-
+ 
 // если положили scream.jpg — показываем его вместо рисунка
 pic.addEventListener('load', function(){ pic.style.display = 'block'; svgface.style.display = 'none'; });
-
+ 
 /* ---------- звук: scream.mp3, если есть; иначе синтез ---------- */
 function synthScream(){
     var AC = window.AudioContext || window.webkitAudioContext;
@@ -213,13 +213,13 @@ function synthScream(){
     ctx = ctx || new AC();
     if (ctx.resume) ctx.resume();
     var t = ctx.currentTime, D = 2.5;
-
+ 
     // ограничитель, чтобы не било по ушам
     var comp = ctx.createDynamicsCompressor();
-    comp.threshold.value = -24; comp.ratio.value = 12;
-    var master = ctx.createGain(); master.gain.value = 0.7;
+    comp.threshold.value = -14; comp.ratio.value = 20;
+    var master = ctx.createGain(); master.gain.value = 1.8;   // ГРОМКОСТЬ крика: 0.7 было, 1.8 громко, 3 очень громко
     master.connect(comp); comp.connect(ctx.destination);
-
+ 
     // визг: несколько пил с вибрато и скачком вверх
     var voice = ctx.createGain();
     voice.gain.setValueAtTime(0.0001, t);
@@ -229,7 +229,7 @@ function synthScream(){
     var hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 450;
     var peak = ctx.createBiquadFilter(); peak.type = 'peaking'; peak.frequency.value = 2600; peak.gain.value = 9; peak.Q.value = 1.2;
     voice.connect(hp); hp.connect(peak); peak.connect(master);
-
+ 
     var lfo = ctx.createOscillator(), lfoG = ctx.createGain();
     lfo.frequency.value = 13; lfoG.gain.value = 130; lfo.start(t); lfo.stop(t + D);
     lfo.connect(lfoG);
@@ -243,7 +243,7 @@ function synthScream(){
         lfoG.connect(o.frequency);
         o.connect(voice); o.start(t); o.stop(t + D);
     });
-
+ 
     // шум-хрип
     var len = Math.floor(ctx.sampleRate * D);
     var buf = ctx.createBuffer(1, len, ctx.sampleRate), data = buf.getChannelData(0);
@@ -255,7 +255,7 @@ function synthScream(){
     ng.gain.exponentialRampToValueAtTime(0.4, t + 0.02);
     ng.gain.exponentialRampToValueAtTime(0.0001, t + D);
     ns.connect(bp); bp.connect(ng); ng.connect(master); ns.start(t);
-
+ 
     // удар в начале
     var b = ctx.createOscillator(), bg = ctx.createGain();
     b.type = 'sine';
@@ -263,14 +263,14 @@ function synthScream(){
     bg.gain.setValueAtTime(1, t); bg.gain.exponentialRampToValueAtTime(0.0001, t + 0.6);
     b.connect(bg); bg.connect(master); b.start(t); b.stop(t + 0.7);
 }
-
+ 
 function playSound(){
     mp3 = new Audio('scream.mp3');
-    mp3.volume = 0.8;
+    mp3.volume = 1.0;     // максимум для mp3 (больше 1 нельзя)
     var p = mp3.play();
     if (p && p.catch) p.catch(function(){ mp3 = null; synthScream(); });
 }
-
+ 
 /* ---------- запуск ---------- */
 function fire(){
     clearTimeout(endTimer);
@@ -285,12 +285,13 @@ function fire(){
         if (mp3) { mp3.pause(); mp3 = null; }
     }, 2600);
 }
-
+ 
 document.getElementById('go').addEventListener('click', function(){ fired = true; fire(); });
 document.getElementById('again').addEventListener('click', fire);
-
+ 
 // не нажал — всё равно получит (звук может не заиграть, если браузер запретит)
 setTimeout(function(){ if (!fired) { fired = true; fire(); } }, 9000);
 </script>
 </body>
 </html>
+ 

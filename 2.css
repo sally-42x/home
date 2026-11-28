@@ -1,0 +1,426 @@
+/* ==========================================================
+   kr.css — минимализм, один красный акцент
+   Все имена классов сохранены, HTML менять не нужно.
+   ========================================================== */
+
+:root {
+    --accent: #e63946;
+    --accent-dark: #c82d3a;
+    --accent-soft: #fdecee;
+    --text: #1c1c1c;
+    --muted: #707070;
+    --line: #e6e6e6;
+    --surface: #f7f7f7;
+    --radius: 10px;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text);
+    background: #fff;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* ---------- Страницы входа, регистрации, профиля ---------- */
+
+.rl {
+    min-height: 100vh;
+    margin: 0;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--text);
+}
+
+.registr, .login, .profile {
+    width: min(420px, 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 48px 40px 40px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+    border-radius: var(--radius);
+    font-size: 16px;
+}
+
+.registr h1,
+.login h1,
+.profile h1 {
+    margin: 0 0 28px;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.vnytr,
+.registr form,
+.login form {
+    width: 100%;
+}
+
+.profile h2 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.odin-label {
+    margin-bottom: 18px;
+    text-align: left;
+}
+
+.odin-label label,
+.odin-label lable {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.odin-label input {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    font: inherit;
+    color: var(--text);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.odin-label input:hover {
+    border-color: #cfcfcf;
+}
+
+.odin-label input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.14);
+}
+
+button {
+    width: 100%;
+    height: 44px;
+    margin-top: 6px;
+    padding: 0 20px;
+    font: inherit;
+    font-weight: 500;
+    color: #fff;
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+button:hover {
+    background: var(--accent-dark);
+}
+
+.aaa {
+    display: flex;
+    justify-content: center;
+    padding-top: 24px;
+    font-size: 14px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.15s;
+}
+
+.aaa:hover {
+    color: var(--accent);
+}
+
+.rl > .aaa {
+    padding-top: 20px;
+}
+
+/* ---------- Шапка ---------- */
+
+header {
+    width: min(1200px, 92%);
+    height: 64px;
+    margin: 0 auto;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+}
+
+menu {
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(16px, 5%, 56px);
+    font-size: 16px;
+}
+
+menu span {
+    cursor: pointer;
+    transition: color 0.15s;
+}
+
+menu span:hover:not(.logo) {
+    color: var(--accent);
+}
+
+.logo {
+    cursor: default;
+    color: var(--accent);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.prof-wrapper {
+    flex: none;
+}
+
+.prof {
+    display: inline-block;
+    padding: 7px 16px;
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--text);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.prof:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+/* ---------- Каталог ---------- */
+
+.catalog {
+    width: min(1200px, 92%);
+    margin: 36px auto 60px;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 36px;
+}
+
+.filter {
+    flex: none;
+    width: 200px;
+    min-height: 240px;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    align-items: flex-start;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    position: sticky;
+    top: 20px;
+}
+
+.filter span {
+    padding: 0;
+    font-weight: 600;
+}
+
+.catal {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    grid-auto-rows: auto;
+    align-items: start;
+}
+
+.card {
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    transition: border-color 0.15s;
+}
+
+.card:hover {
+    border-color: var(--accent);
+}
+
+.img-card {
+    margin: 0;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--surface);
+    border: none;
+}
+
+.img-card img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* пустой src не должен показывать значок «битой» картинки */
+img[src=""] {
+    display: none;
+}
+
+.card-s {
+    width: 100%;
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.card-left {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    padding: 0;
+}
+
+.card-right {
+    flex: none;
+    width: auto;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.card-name {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.name {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.price {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.price span::after {
+    content: " ₽";
+}
+
+.desc {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+.mini-iconCard {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 13px;
+    color: var(--muted);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.mini-iconCard:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+}
+
+.mini-iconCard img {
+    width: 60%;
+    height: 60%;
+    object-fit: contain;
+    mix-blend-mode: multiply; /* убирает белый фон у jpg-иконок */
+}
+
+/* ---------- Мобильные ---------- */
+
+@media (max-width: 800px) {
+    header {
+        height: auto;
+        padding: 12px 0;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    menu {
+        order: 3;
+        flex-basis: 100%;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+        font-size: 14px;
+    }
+
+    .catalog {
+        flex-direction: column;
+        gap: 24px;
+        margin-top: 24px;
+    }
+
+    .filter {
+        position: static;
+        width: 100%;
+        min-height: 0;
+    }
+
+    .catal {
+        width: 100%;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 16px;
+    }
+
+    .registr, .login, .profile {
+        padding: 36px 24px 28px;
+    }
+}

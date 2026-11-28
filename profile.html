@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Профиль — Viande</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Philosopher:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{ --blood:#8a0303; --blood-bright:#c1121f; --bone:#d9cfc0; --gold:#8c7a4b; }
+*{ box-sizing:border-box; margin:0; padding:0; }
+html,body{ min-height:100%; }
+body{
+    min-height:100vh;
+    background:
+        radial-gradient(ellipse at 50% 30%, rgba(138,3,3,.22), transparent 60%),
+        #050404;
+    color:var(--bone);
+    font-family:"Philosopher", Georgia, serif;
+    display:flex; align-items:center; justify-content:center; padding:20px;
+}
+body::before{
+    content:""; position:fixed; inset:0; pointer-events:none;
+    background:radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.85) 100%);
+}
+
+/* ---------- обычный на вид профиль ---------- */
+.profile{
+    position:relative; width:100%; max-width:440px; text-align:center;
+    padding:48px 36px 40px;
+    background:linear-gradient(160deg,#1d1b1f 0%,#0f0d10 100%);
+    border:1px solid rgba(140,122,75,.4);
+    border-radius:16px;
+    box-shadow:0 30px 60px rgba(0,0,0,.6), 0 0 40px rgba(138,3,3,.25);
+}
+.avatar{
+    width:110px; height:110px; margin:0 auto 18px; border-radius:50%;
+    background:radial-gradient(circle at 50% 35%, #3a2f2f, #120d0d);
+    border:2px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-size:46px; color:#6b5a5a;
+}
+.profile h1{
+    font-family:"Cinzel",serif; font-weight:400; font-size:38px; letter-spacing:.06em; color:#f3ecd8;
+}
+.profile h1::after{
+    content:""; display:block; width:70px; height:1px; margin:16px auto 24px;
+    background:linear-gradient(to right,transparent,#e8d98a,transparent);
+}
+.row{
+    display:flex; justify-content:space-between; gap:10px;
+    padding:12px 4px; border-bottom:1px solid rgba(255,255,255,.08); font-size:17px;
+}
+.row span:first-child{ color:#a9a290; letter-spacing:.06em; text-transform:uppercase; font-size:14px; align-self:center; }
+.btn{
+    width:100%; height:48px; margin-top:28px; cursor:pointer;
+    font-family:"Cinzel",serif; letter-spacing:.2em; text-transform:uppercase; font-size:14px;
+    color:#fff; background:linear-gradient(135deg,#c80000,#8f0000);
+    border:none; border-radius:8px; transition:.25s;
+}
+.btn:hover{ transform:translateY(-2px); box-shadow:0 10px 24px rgba(200,0,0,.4); }
+.back{
+    display:inline-block; margin-top:22px; color:#e8d98a; text-decoration:none;
+    border-bottom:1px solid rgba(232,217,138,.35); font-size:16px;
+}
+
+/* ---------- СКРИМЕР ---------- */
+#scare{
+    position:fixed; inset:0; z-index:9999; display:none;
+    background:#000; align-items:center; justify-content:center; overflow:hidden;
+}
+#scare.on{ display:flex; }
+.face{
+    height:100vh; width:auto; max-width:100vw; object-fit:contain;
+    transform-origin:center;
+    animation:zoom .22s ease-out forwards, shake .08s linear .22s infinite alternate;
+}
+#scare svg.face{ filter:drop-shadow(0 0 40px rgba(193,18,31,.9)); }
+@keyframes zoom{ from{ transform:scale(.25); opacity:0; } to{ transform:scale(1.2); opacity:1; } }
+@keyframes shake{
+    from{ transform:scale(1.2) translate(-9px, 5px) rotate(-.6deg); }
+    to  { transform:scale(1.25) translate(9px, -5px) rotate(.6deg); }
+}
+#flash{
+    position:absolute; inset:0; pointer-events:none; opacity:0;
+}
+#scare.on #flash{ animation:flash .55s ease-out; }
+@keyframes flash{
+    0%{ opacity:1; background:#fff; }
+    35%{ opacity:.85; background:#c1121f; }
+    100%{ opacity:0; background:#8a0303; }
+}
+.after{
+    display:none; position:absolute; inset:0; background:#000;
+    flex-direction:column; align-items:center; justify-content:center; gap:22px;
+    text-align:center; padding:20px;
+}
+#scare.end .face, #scare.end #flash{ display:none; }
+#scare.end .after{ display:flex; animation:fade 1.2s ease; }
+@keyframes fade{ from{ opacity:0; } to{ opacity:1; } }
+.after h2{
+    font-family:"Cinzel",serif; font-weight:400; font-size:clamp(26px,6vw,48px);
+    color:var(--blood-bright); text-shadow:0 0 24px rgba(193,18,31,.7); letter-spacing:.05em;
+}
+.after a, .after button{
+    font-family:"Cinzel",serif; letter-spacing:.25em; text-transform:uppercase; font-size:13px;
+    color:var(--gold); background:transparent; border:1px solid rgba(140,122,75,.6);
+    padding:12px 26px; text-decoration:none; cursor:pointer; transition:.3s;
+}
+.after a:hover, .after button:hover{ color:#fff; border-color:var(--blood-bright); background:var(--blood); }
+
+/* без анимаций, если человек так настроил систему */
+@media (prefers-reduced-motion: reduce){
+    .face{ animation:none; transform:scale(1.1); }
+    #scare.on #flash{ animation:none; }
+}
+</style>
+</head>
+<body>
+
+<div class="profile">
+    <div class="avatar">☠</div>
+    <h1>Профиль</h1>
+    <div class="row"><span>Гость</span><span>№ 0001</span></div>
+    <div class="row"><span>Статус</span><span>ожидает ужина</span></div>
+    <div class="row"><span>Заказов</span><span>0</span></div>
+    <button class="btn" id="go" type="button">Мои заказы</button>
+    <a class="back" href="index.html">← В меню</a>
+</div>
+
+<!-- сам скример -->
+<div id="scare" aria-hidden="true">
+    <!-- своё фото: положите scream.jpg рядом, иначе рисуется встроенная рожа -->
+    <img class="face" id="pic" src="scream.jpg" alt="" style="display:none">
+    <svg class="face" id="svgface" viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <radialGradient id="skin" cx="50%" cy="38%" r="65%">
+                <stop offset="0%" stop-color="#6b625a"/>
+                <stop offset="55%" stop-color="#2a2422"/>
+                <stop offset="100%" stop-color="#080606"/>
+            </radialGradient>
+            <radialGradient id="eye" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fff"/>
+                <stop offset="70%" stop-color="#f1e3c8"/>
+                <stop offset="100%" stop-color="#b02020"/>
+            </radialGradient>
+        </defs>
+        <!-- рога -->
+        <g fill="none" stroke="#1a1514" stroke-width="11" stroke-linecap="round">
+            <path d="M150 140 C110 110 100 60 70 8"/>
+            <path d="M118 98 C90 95 70 80 48 58"/>
+            <path d="M104 70 C86 58 74 40 68 22"/>
+            <path d="M136 122 C110 130 84 124 58 108"/>
+            <path d="M250 140 C290 110 300 60 330 8"/>
+            <path d="M282 98 C310 95 330 80 352 58"/>
+            <path d="M296 70 C314 58 326 40 332 22"/>
+            <path d="M264 122 C290 130 316 124 342 108"/>
+        </g>
+        <!-- голова -->
+        <path d="M200 88 C275 88 295 170 285 262 C278 345 242 425 200 490 C158 425 122 345 115 262 C105 170 125 88 200 88 Z"
+              fill="url(#skin)" stroke="#000" stroke-width="4"/>
+        <!-- трещины -->
+        <path d="M200 100 L192 150 L205 185 M160 130 L172 175 M240 130 L226 172" stroke="#000" stroke-width="2" fill="none" opacity=".6"/>
+        <!-- брови -->
+        <path d="M130 195 L190 222" stroke="#000" stroke-width="9" stroke-linecap="round"/>
+        <path d="M270 195 L210 222" stroke="#000" stroke-width="9" stroke-linecap="round"/>
+        <!-- глаза -->
+        <ellipse cx="162" cy="236" rx="25" ry="15" fill="url(#eye)" stroke="#000" stroke-width="3"/>
+        <ellipse cx="238" cy="236" rx="25" ry="15" fill="url(#eye)" stroke="#000" stroke-width="3"/>
+        <circle cx="162" cy="236" r="5" fill="#000"/>
+        <circle cx="238" cy="236" r="5" fill="#000"/>
+        <!-- нос -->
+        <path d="M200 262 L190 300 M200 262 L210 300" stroke="#000" stroke-width="5" stroke-linecap="round"/>
+        <!-- пасть -->
+        <path d="M146 335 C168 318 232 318 254 335 C262 400 238 458 200 476 C162 458 138 400 146 335 Z" fill="#000"/>
+        <path d="M168 441 C180 455 220 455 232 441 C225 462 175 462 168 441 Z" fill="#7a0000"/>
+        <!-- зубы -->
+        <g fill="#e9e1cf">
+            <polygon points="152,338 163,372 174,331"/>
+            <polygon points="172,331 184,376 196,330"/>
+            <polygon points="196,330 208,376 220,331"/>
+            <polygon points="220,331 232,372 244,334"/>
+            <polygon points="164,452 176,420 186,458"/>
+            <polygon points="214,458 224,420 236,452"/>
+        </g>
+        <!-- кровь изо рта -->
+        <path d="M200 470 C198 490 206 505 200 518" stroke="#a00000" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <path d="M172 462 C170 480 176 492 172 504" stroke="#8a0303" stroke-width="6" stroke-linecap="round" fill="none"/>
+    </svg>
+    <div id="flash"></div>
+
+    <div class="after">
+        <h2>Приятного аппетита</h2>
+        <a href="index.html">Вернуться в меню</a>
+        <button type="button" id="again">Ещё раз</button>
+    </div>
+</div>
+
+<script>
+var pic = document.getElementById('pic');
+var svgface = document.getElementById('svgface');
+var scare = document.getElementById('scare');
+var fired = false, endTimer = null, mp3 = null, ctx = null;
+
+// если положили scream.jpg — показываем его вместо рисунка
+pic.addEventListener('load', function(){ pic.style.display = 'block'; svgface.style.display = 'none'; });
+
+/* ---------- звук: scream.mp3, если есть; иначе синтез ---------- */
+function synthScream(){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    ctx = ctx || new AC();
+    if (ctx.resume) ctx.resume();
+    var t = ctx.currentTime, D = 2.5;
+
+    // ограничитель, чтобы не било по ушам
+    var comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -24; comp.ratio.value = 12;
+    var master = ctx.createGain(); master.gain.value = 0.7;
+    master.connect(comp); comp.connect(ctx.destination);
+
+    // визг: несколько пил с вибрато и скачком вверх
+    var voice = ctx.createGain();
+    voice.gain.setValueAtTime(0.0001, t);
+    voice.gain.exponentialRampToValueAtTime(0.5, t + 0.03);
+    voice.gain.setValueAtTime(0.5, t + 1.6);
+    voice.gain.exponentialRampToValueAtTime(0.0001, t + D);
+    var hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 450;
+    var peak = ctx.createBiquadFilter(); peak.type = 'peaking'; peak.frequency.value = 2600; peak.gain.value = 9; peak.Q.value = 1.2;
+    voice.connect(hp); hp.connect(peak); peak.connect(master);
+
+    var lfo = ctx.createOscillator(), lfoG = ctx.createGain();
+    lfo.frequency.value = 13; lfoG.gain.value = 130; lfo.start(t); lfo.stop(t + D);
+    lfo.connect(lfoG);
+    [0, 7, -9].forEach(function(det){
+        var o = ctx.createOscillator(); o.type = 'sawtooth';
+        o.detune.value = det * 3;
+        o.frequency.setValueAtTime(620, t);
+        o.frequency.exponentialRampToValueAtTime(1550, t + 0.18);
+        o.frequency.linearRampToValueAtTime(1250, t + 1.6);
+        o.frequency.linearRampToValueAtTime(800, t + D);
+        lfoG.connect(o.frequency);
+        o.connect(voice); o.start(t); o.stop(t + D);
+    });
+
+    // шум-хрип
+    var len = Math.floor(ctx.sampleRate * D);
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate), data = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    var ns = ctx.createBufferSource(); ns.buffer = buf;
+    var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1900; bp.Q.value = 0.7;
+    var ng = ctx.createGain();
+    ng.gain.setValueAtTime(0.0001, t);
+    ng.gain.exponentialRampToValueAtTime(0.4, t + 0.02);
+    ng.gain.exponentialRampToValueAtTime(0.0001, t + D);
+    ns.connect(bp); bp.connect(ng); ng.connect(master); ns.start(t);
+
+    // удар в начале
+    var b = ctx.createOscillator(), bg = ctx.createGain();
+    b.type = 'sine';
+    b.frequency.setValueAtTime(90, t); b.frequency.exponentialRampToValueAtTime(30, t + 0.5);
+    bg.gain.setValueAtTime(1, t); bg.gain.exponentialRampToValueAtTime(0.0001, t + 0.6);
+    b.connect(bg); bg.connect(master); b.start(t); b.stop(t + 0.7);
+}
+
+function playSound(){
+    mp3 = new Audio('scream.mp3');
+    mp3.volume = 0.8;
+    var p = mp3.play();
+    if (p && p.catch) p.catch(function(){ mp3 = null; synthScream(); });
+}
+
+/* ---------- запуск ---------- */
+function fire(){
+    clearTimeout(endTimer);
+    scare.classList.remove('end');
+    scare.classList.remove('on');
+    void scare.offsetWidth;            // перезапуск анимаций
+    scare.classList.add('on');
+    scare.setAttribute('aria-hidden', 'false');
+    playSound();
+    endTimer = setTimeout(function(){
+        scare.classList.add('end');
+        if (mp3) { mp3.pause(); mp3 = null; }
+    }, 2600);
+}
+
+document.getElementById('go').addEventListener('click', function(){ fired = true; fire(); });
+document.getElementById('again').addEventListener('click', fire);
+
+// не нажал — всё равно получит (звук может не заиграть, если браузер запретит)
+setTimeout(function(){ if (!fired) { fired = true; fire(); } }, 9000);
+</script>
+</body>
+</html>

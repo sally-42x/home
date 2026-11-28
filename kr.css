@@ -680,3 +680,156 @@ border-radius: 5px;
     border-color: #e8d98a;
     opacity: 1;
 }
+ 
+/* ================= АДАПТИВ ================= */
+ 
+img { max-width: 100%; }
+.card { box-sizing: border-box; }
+ 
+/* ---------- Планшеты ---------- */
+@media (max-width: 992px) {
+    .catal {
+        grid-template-columns: repeat(2, 1fr);
+        margin: 15px;
+        padding: 10px 20px;
+    }
+    .card {
+        width: 100%;
+    }
+    .product {
+        padding: 20px 30px;
+        box-sizing: border-box;
+    }
+    .tovar-name {
+        font-size: 48px;
+    }
+}
+ 
+/* ---------- Телефоны ---------- */
+@media (max-width: 768px) {
+ 
+    body { font-size: 16px; }
+ 
+    /* шапка */
+    header { max-height: none; }
+ 
+    .header-zero {
+        height: auto;
+        padding: 8px 10px;
+        box-sizing: border-box;
+    }
+    .header-zero menu {
+        gap: 18px;
+        flex-wrap: wrap;
+        font-size: 15px;
+    }
+ 
+    .header-one {
+        height: auto;
+        max-height: none;
+        padding: 10px 15px;
+        box-sizing: border-box;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .logog { height: auto; }
+    .logo { font-size: 40px; }
+    .olen img { height: 50px; }
+    .chtyki { height: auto; }
+    .chtyki img { height: 44px; }
+ 
+    /* текст «Продажа стейков…» уходит на отдельную строку */
+    .hohh {
+        order: 3;
+        width: 100%;
+        text-align: center;
+        font-size: 14px;
+    }
+ 
+    .header-two { height: 8px; }
+ 
+    /* фильтр */
+    .filter {
+        flex-wrap: wrap;
+        max-height: none;
+        top: 0;
+    }
+    .kk { font-size: 18px; }
+ 
+    /* каталог — одна колонка */
+    .catal {
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+        margin: 10px;
+        padding: 10px;
+        gap: 16px;
+    }
+    .card {
+        width: 100%;
+        height: auto;
+    }
+    .card-name {
+        transform: none;
+        font-size: 20px;
+    }
+    .img-card { height: 220px; }
+    .card-dp { width: 100%; }
+ 
+    /* на телефоне нет hover — кнопка всегда видна */
+    .card-button { visibility: visible; }
+    .card-button button { height: 44px; }
+ 
+    /* страница товара */
+    .product {
+        padding: 15px;
+        height: auto;
+    }
+    .tovar-name {
+        font-size: 34px;
+        transform: none;
+    }
+    .niz-div-tovar { flex-direction: column; }
+    .leftD,
+    .rightD {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px 0;
+    }
+    .tovars-desc { width: 100%; }
+    .top { font-size: 20px; }
+    .desc-t { flex-direction: column; }
+    .lll,
+    .rrr { width: 100%; }
+    .btn-tovar button { height: 44px; }
+ 
+    /* слайдер */
+    .product-gallery {
+        position: static;
+        flex: none;
+        width: 100%;
+    }
+    .thumbs { gap: 10px; flex-wrap: wrap; }
+ 
+    /* регистрация / вход / профиль */
+    .back {
+        background-attachment: scroll; /* fixed глючит на iOS */
+        background-position: center;
+    }
+    .auth-page { padding: 12px; }
+    .registr, .login, .profile {
+        padding: 36px 22px;
+        max-width: 100%;
+    }
+    .registr h1, .login h1, .profile h1 { font-size: 40px; }
+    .odin-label input { height: 48px; font-size: 16px; } /* 16px — чтобы iOS не зумил поле */
+}
+ 
+/* ---------- Совсем маленькие экраны ---------- */
+@media (max-width: 400px) {
+    .logo { font-size: 34px; }
+    .olen img { height: 42px; }
+    .tovar-name { font-size: 28px; }
+    .img-card { height: 190px; }
+    .header-zero menu { gap: 12px; }
+}
+ 

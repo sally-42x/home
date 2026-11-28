@@ -1,0 +1,682 @@
+body{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    font-family: "Philosopher", sans-serif;
+    font-size: 18px;
+    background: #f4f2e8;
+}
+
+.rl{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #e63946;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+.back{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    background-image:
+        linear-gradient(to right,
+            #fff 0%,
+            #fff 10%,
+            rgba(255, 255, 255, 0) 70%),
+        url(img/589267932523293926.jpeg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: right center;
+    background-attachment: fixed;
+}
+
+.auth-page{
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+
+.registr, .login, .profile{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    max-width: 460px;
+    box-sizing: border-box;
+    padding: 56px 48px;
+    margin-bottom: 15px;
+    border-radius: 18px;
+    color: #e9e4da;
+    font-family: "Roboto Serif", serif;
+    font-size: 16px;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(200, 0, 0, 0.18), transparent 45%),
+        linear-gradient(160deg, #1d1b1f 0%, #121114 100%);
+    border: 1px solid rgba(232, 217, 138, 0.28);
+    box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+
+.registr h1,
+.login h1,
+.profile h1{
+    margin: 0 0 10px;
+    font-family: "Philosopher", sans-serif;
+    font-size: 58px;
+    font-weight: 400;
+    line-height: 1;
+    color: #f3ecd8;
+}
+
+.registr h1::after,
+.login h1::after,
+.profile h1::after{
+    content: "";
+    display: block;
+    width: 70px;
+    height: 1px;
+    margin: 18px auto 30px;
+    background: linear-gradient(to right, transparent, #e8d98a, transparent);
+}
+.profile h2{
+    margin: 0 0 14px;
+    font-family: "Philosopher", sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: #cfc8b8;
+}
+.odin-label label,
+.odin-label lable{
+    display: inline-block;
+    margin-bottom: 8px;
+    font-family: "Philosopher", sans-serif;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #a9a290;
+}
+
+.odin-label input{
+    width: 100%;
+    box-sizing: border-box;
+    height: 44px;
+    padding: 0 14px;
+    font-family: "Roboto Serif", serif;
+    font-size: 15px;
+    color: #f3ecd8;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+}
+
+.odin-label input:focus{
+    background: rgba(255, 255, 255, 0.08);
+    border-color: #e8d98a;
+    box-shadow: 0 0 0 3px rgba(232, 217, 138, 0.15);
+}
+.registr form,
+.login form{
+    width: 100%;
+}
+
+.registr button,
+.login button{
+    width: 100%;
+    height: 46px;
+    margin-top: 6px;
+    font-family: "Philosopher", sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #fff;
+    background: linear-gradient(135deg, #c80000, #8f0000);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.registr button:hover,
+.login button:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(200, 0, 0, 0.4);
+}
+
+.aaa{
+    display: inline-block;
+    margin-top: 22px;
+    font-family: "Philosopher", sans-serif;
+    font-size: 16px;
+    letter-spacing: 0.04em;
+    color: #e8d98a;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(232, 217, 138, 0.35);
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.aaa:hover{
+    color: #fff;
+    border-color: #fff;
+}
+
+.on_reg, .on_log{
+    text-align: center;
+}
+
+.form-error{
+    margin: 0 0 18px;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: #ffb4b4;
+    background: rgba(200, 0, 0, 0.15);
+    border: 1px solid rgba(200, 0, 0, 0.4);
+    border-radius: 8px;
+}
+
+
+
+.dobro{
+
+}
+
+header {
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    max-height: 250px;
+    width: 100%;
+}
+
+header a{
+    text-decoration: none;
+}
+.olen {
+    display: flex;
+    align-items: center;
+    flex: none;
+    height: 100%;
+}
+
+.olen img {
+    display: block;
+    height: 70px; 
+    width: auto;
+    object-fit: contain;
+    margin-right: -15px;
+    transition: transform 0.2s;
+}
+
+.olen img:hover {
+    transform: scale(1.05);
+}
+
+.header-zero, .header-zero a{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background-color: black;
+    color: white;
+    height: 35px;
+}
+.header-zero menu{
+    width: 100%;
+
+}
+.header-one{
+    display: flex;
+    background-color:#fff;;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+    padding: 0px 45px 0px 45px;
+    width: 100%;
+    max-height: 450px;
+}
+
+.logog{
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0; 
+    height: 110%;
+}
+
+
+.hohh{
+    display: flex;
+    flex-direction: column;
+}
+
+.telefon{
+    color: #c80000;
+}
+
+.chtyki {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none; 
+    height: 100%;
+}
+
+.chtyki a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chtyki img {
+    display: block;
+    height: 60px; 
+    width: auto;
+    object-fit: contain;
+    transition: transform 0.2s;
+}
+
+.chtyki img:hover {
+    transform: scale(1.1);
+}
+.header-two{
+    display: flex;
+    justify-content: space-between;
+    background-color: #f2a76e;
+    align-items: center;
+    height: 20px;
+    padding: 0 15px;
+    width: 100%;
+}
+.logo{
+    font-family: "Birthstone", cursive;
+    color:black ;
+    font-size: 50px;
+    font-weight: bold;
+     margin: 0; 
+    line-height: 1;
+}
+
+.katal-btn button{
+    background-color: #eeaf88;
+    border: 1px solid #caac99;
+    width: 65px;
+    height: 35px;
+    border-radius: 15px;
+}
+
+.filter {
+    justify-content: space-between;
+    width: 100%;
+    max-height: 120px;
+    margin: 0;
+    display: flex;
+    align-items: flex-start;
+    background: #fff;
+    border-radius: 10px;
+    position: sticky;
+    top: 20px;
+    
+}
+
+.kk{
+    font-weight: bold;
+    font-size: 22px;
+    padding-left: 15px;
+}
+.filter a {
+
+    padding-right:15px ;
+    font-weight: 600;
+}
+
+.catal {
+    margin: 25px;
+    background: white;
+    padding: 10px 60px ;
+    display: grid; 
+    gap: 20px; 
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: minmax(250px, auto); 
+    flex-grow: 1;
+}
+
+menu {
+    font-size: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5%; 
+    width: 100%;
+    padding-left: 0px;
+    margin: 0;
+    z-index: 2;
+}
+
+menu a {
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s;
+    color: black;
+}
+
+menu span:hover:not(.logo) {
+    color: #FF0000;
+}
+
+.prof {
+    text-decoration: none;
+    color: #f8f8f8;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+
+.prof:hover {
+    color: #FF0000;
+}
+
+.card{
+    justify-content:space-between;
+    border-radius: 10px;
+    display: flex;
+    background-color: #ffffff;
+    width: 340px;
+    height: 490px;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+    border: 1px solid transparent;
+    transition: box-shadow 0.25s, border-color 0.25s, transform 0.25s;
+}
+
+.card:hover{
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18); 
+    transform: translateY(-4px);
+}
+
+
+.card-name{
+    text-align: center;
+    width: 100%;
+    padding-bottom: 15px;
+    font-size: 22px;
+    font-weight: bolder;
+    color: #3a3a3a;
+    transform: scaleX(0.8);
+}
+
+.card a{
+    direction: none;
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: transparent;
+    border: none;
+}
+
+.card-dp{
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+}
+
+.price{
+    padding-top: 10px;
+    font-weight: bold;
+    font-size: 22px;
+    color: #3a3a3a;
+    padding-top: 20px;
+    text-align: center;
+    width: 100%;
+    
+}
+
+.desc{
+    flex-grow: 1; 
+    color: #a1a1a1;
+    text-align: center;
+     width: 100%;
+    font-size: 14px;
+
+    font-size: 14px;
+    padding-top: 10px;
+}
+
+.kg{
+    font-size: 16px;
+    font-weight: lighter;
+}
+
+
+.card-button{
+    width: 100%;
+    text-align: center;
+    padding-top: 15px;
+    padding-bottom: 10px;
+    visibility: hidden;
+    
+}
+
+.card:hover .card-button{
+    visibility: visible;
+    
+}
+
+.card-button button{
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 5px;
+    border: none;
+    background-color: #c80000;
+    color: #f8f8f8;
+    width: 80%;
+    height:40px ;
+}
+
+
+.img-card {
+    
+    margin: 0;
+    height: 250px; 
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    border: none;
+}
+
+.img-card img {
+border-radius: 5px;
+    width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/*--ТОВАРЫ--*/
+ 
+.product{
+    display: flex;
+    flex-direction: column;
+    padding: 30px 70px;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    background-color: white;
+}
+
+.niz-div-tovar{
+    display: flex;
+    flex-direction: row;
+}
+.tovar-name{
+    text-align: center;
+    font-size: 62px;
+    font-weight: bold;
+    font-family: "Philosopher", sans-serif;
+    padding-bottom: 20px;
+    transform: scaleX(0.9);
+    gap: 15px;
+    color: #404040;
+}
+.leftD{
+    padding: 15px;
+    
+    width: 50%;
+}
+
+.rightD{
+    width: 50%;
+    padding: 15px;
+}
+
+.tovars-desc{
+    width: 60%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+
+}
+.top{
+    text-align: left;
+    font-size: 24px;
+    color: #404040;
+    
+}
+.pp{
+    font-size: 16px;
+    font-weight: lighter;
+}
+.desc-t{
+    color: #9d968e;
+    display: flex;
+    flex-direction: row;
+}
+
+.lll{
+    width: 50%;
+}
+
+.rrr{
+    width: 50%;
+}
+
+.btn-tovar{
+    width: 100%;
+    text-align: center;
+    padding-top: 15px;
+    padding-bottom: 10px;
+}
+
+
+.btn-tovar button{
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 5px;
+    border: none;
+    background-color: #c80000;
+    color: #f8f8f8;
+    width: 80%;
+    height:40px ;
+}
+
+/* ---------- Слайдер ---------- */
+
+.product-gallery {
+    flex: 1 1 55%;
+    min-width: 0;
+    position: sticky;
+    top: 20px;
+}
+
+.slider {
+    position: relative;
+    display: flex;
+    flex-direction: column;   /* было: ряд, теперь столбик: фото сверху, миниатюры снизу */
+    gap: 16px;
+}
+
+.slider > input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* миниатюры слева */
+.thumbs {
+    display: flex;
+    flex-direction: row;      /* миниатюры в ряд */
+    justify-content: center;  /* по центру под фото; уберите, если нужно слева */
+    gap: 16px;
+    flex: none;
+}
+
+.thumbs label {
+    width: 56px;
+    height: 56px;
+    border: 2px solid transparent;
+    overflow: hidden;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s, border-color 0.2s;
+}
+
+.thumbs label:hover {
+    opacity: 1;
+}
+
+.thumbs img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* большое фото справа */
+.slides {
+    flex: 1;
+    min-width: 0;
+}
+
+.slide {
+    display: none;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* активные слайд и миниатюра */
+#s1:checked ~ .slides .slide:nth-child(1),
+#s2:checked ~ .slides .slide:nth-child(2),
+#s3:checked ~ .slides .slide:nth-child(3),
+#s4:checked ~ .slides .slide:nth-child(4),
+#s5:checked ~ .slides .slide:nth-child(5) {
+    display: block;
+}
+
+#s1:checked ~ .thumbs label:nth-child(1),
+#s2:checked ~ .thumbs label:nth-child(2),
+#s3:checked ~ .thumbs label:nth-child(3),
+#s4:checked ~ .thumbs label:nth-child(4),
+#s5:checked ~ .thumbs label:nth-child(5) {
+    border-color: #e8d98a;
+    opacity: 1;
+}

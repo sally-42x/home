@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ужин подан — Viande</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Philosopher:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+    --blood:#8a0303;
+    --blood-bright:#c1121f;
+    --ink:#050404;
+    --bone:#d9cfc0;
+    --gold:#8c7a4b;
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+html,body{ min-height:100%; }
+body{
+    background:
+        radial-gradient(ellipse at 50% 35%, rgba(138,3,3,.28), transparent 60%),
+        radial-gradient(ellipse at 50% 100%, rgba(80,0,0,.35), transparent 55%),
+        var(--ink);
+    color:var(--bone);
+    font-family:"Philosopher", Georgia, serif;
+    overflow-x:hidden;
+}
+/* виньетка + зерно */
+body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:50;
+    background:radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.85) 100%);
+}
+body::after{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:49; opacity:.07;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+    animation:grain .6s steps(3) infinite;
+}
+@keyframes grain{ 0%{transform:translate(0,0)} 33%{transform:translate(-6px,4px)} 66%{transform:translate(5px,-5px)} 100%{transform:translate(0,0)} }
+
+/* ---------- вход (нужен клик, чтобы браузер разрешил звук) ---------- */
+#gate{
+    position:fixed; inset:0; z-index:100; background:#000;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:28px; text-align:center; padding:20px;
+    transition:opacity 1.6s ease, visibility 1.6s;
+}
+#gate.gone{ opacity:0; visibility:hidden; }
+#gate p{ font-family:"Cinzel",serif; letter-spacing:.3em; font-size:14px; color:var(--gold); text-transform:uppercase; }
+#gate h2{ font-family:"Cinzel",serif; font-weight:400; font-size:clamp(28px,6vw,52px); color:var(--bone); letter-spacing:.08em; }
+#enter{
+    font-family:"Cinzel",serif; letter-spacing:.35em; text-transform:uppercase; font-size:15px;
+    padding:16px 38px; background:transparent; color:var(--blood-bright);
+    border:1px solid var(--blood); cursor:pointer; transition:.4s;
+}
+#enter:hover{ background:var(--blood); color:#fff; box-shadow:0 0 30px rgba(193,18,31,.6); }
+
+/* ---------- кровь сверху ---------- */
+.drips{ position:fixed; top:0; left:0; right:0; height:0; z-index:40; pointer-events:none; }
+.drips::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:14px;
+    background:linear-gradient(#5a0000,var(--blood));
+    box-shadow:0 0 18px rgba(138,3,3,.8);
+}
+.drip{
+    position:absolute; top:10px; width:9px; height:0;
+    background:linear-gradient(to bottom,var(--blood),#4a0000);
+    border-radius:0 0 9px 9px;
+    animation:drip var(--t) ease-in infinite;
+    animation-delay:var(--d);
+}
+@keyframes drip{
+    0%{ height:0; opacity:1; }
+    70%{ height:var(--h); opacity:1; }
+    100%{ height:var(--h); opacity:0; }
+}
+
+/* ---------- страница ---------- */
+.wrap{
+    position:relative; z-index:1; min-height:100vh;
+    display:flex; flex-direction:column; align-items:center;
+    padding:70px 20px 50px; gap:28px; text-align:center;
+}
+.back{
+    position:absolute; top:36px; left:24px;
+    color:var(--gold); text-decoration:none; font-size:15px; letter-spacing:.1em; transition:.3s;
+}
+.back:hover{ color:var(--blood-bright); }
+
+.eyebrow{ font-family:"Cinzel",serif; letter-spacing:.45em; font-size:13px; color:var(--gold); text-transform:uppercase; }
+h1{
+    font-family:"Cinzel",serif; font-weight:700;
+    font-size:clamp(34px,7vw,76px); line-height:1.05; letter-spacing:.04em;
+    color:var(--blood-bright);
+    text-shadow:0 0 12px rgba(193,18,31,.7), 0 0 40px rgba(138,3,3,.9), 0 3px 0 #000;
+    animation:flicker 7s infinite;
+}
+@keyframes flicker{
+    0%,18%,22%,60%,64%,100%{ opacity:1; }
+    20%{ opacity:.55; } 62%{ opacity:.7; } 63%{ opacity:.4; }
+}
+.rule{
+    width:min(320px,70%); height:1px;
+    background:linear-gradient(to right,transparent,var(--blood),transparent);
+}
+
+/* рамка с фото */
+.frame{
+    position:relative; width:min(520px,92vw);
+    padding:16px; background:#0a0707;
+    border:2px solid #4d0000;
+    box-shadow:
+        0 0 0 6px #000,
+        0 0 0 7px var(--gold),
+        0 0 60px rgba(138,3,3,.7),
+        0 30px 80px #000;
+}
+.frame::before{
+    content:""; position:absolute; inset:7px; border:1px solid rgba(140,122,75,.55); pointer-events:none; z-index:2;
+}
+.frame .photo{ position:relative; overflow:hidden; background:#120000; min-height:240px; }
+.frame img{
+    display:block; width:100%; height:auto;
+    filter:contrast(1.12) saturate(.85) brightness(.92);
+}
+.frame .photo::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:
+        radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.75) 100%),
+        linear-gradient(to bottom, transparent 70%, rgba(138,3,3,.35));
+}
+/* уголки рамки */
+.corner{ position:absolute; width:22px; height:22px; border:2px solid var(--gold); z-index:3; }
+.corner.tl{ top:-12px; left:-12px; border-right:0; border-bottom:0; }
+.corner.tr{ top:-12px; right:-12px; border-left:0; border-bottom:0; }
+.corner.bl{ bottom:-12px; left:-12px; border-right:0; border-top:0; }
+.corner.br{ bottom:-12px; right:-12px; border-left:0; border-top:0; }
+
+.desc{ max-width:560px; font-size:19px; line-height:1.6; color:#b9ae9c; font-style:italic; }
+.price{ font-family:"Cinzel",serif; font-size:30px; letter-spacing:.08em; color:var(--bone); }
+.price small{ font-size:16px; color:var(--gold); }
+
+.order{
+    font-family:"Cinzel",serif; letter-spacing:.3em; text-transform:uppercase; font-size:15px;
+    padding:16px 40px; background:linear-gradient(135deg,#a00000,#5a0000);
+    color:#fff; border:1px solid #c1121f; cursor:pointer; transition:.35s;
+}
+.order:hover{ box-shadow:0 0 35px rgba(193,18,31,.75); transform:translateY(-2px); }
+.note{ min-height:22px; color:var(--blood-bright); font-style:italic; }
+
+/* кнопка звука */
+#sound{
+    position:fixed; top:30px; right:22px; z-index:60;
+    background:rgba(0,0,0,.6); color:var(--gold); border:1px solid rgba(140,122,75,.5);
+    font-family:"Cinzel",serif; font-size:13px; letter-spacing:.15em; padding:8px 14px; cursor:pointer;
+}
+#sound:hover{ color:var(--blood-bright); border-color:var(--blood); }
+
+@media (max-width:600px){
+    .wrap{ padding-top:90px; gap:22px; }
+    .back{ top:28px; left:14px; font-size:14px; }
+    #sound{ top:22px; right:12px; padding:6px 10px; font-size:12px; }
+    .desc{ font-size:17px; }
+    .price{ font-size:26px; }
+}
+</style>
+</head>
+<body>
+
+<!-- экран входа -->
+<div id="gate">
+    <p>Viande</p>
+    <h2>Вы приглашены на ужин</h2>
+    <button id="enter" type="button">Войти</button>
+</div>
+
+<!-- капающая кровь -->
+<div class="drips" id="drips"></div>
+
+<button id="sound" type="button">♪ Звук: вкл</button>
+
+<div class="wrap">
+    <a class="back" href="index.html">← Вернуться в меню</a>
+
+    <div class="eyebrow">Сегодня за столом</div>
+    <h1>Вероника<br>Калашникова</h1>
+    <div class="rule"></div>
+
+    <div class="frame">
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <span class="corner bl"></span><span class="corner br"></span>
+        <div class="photo">
+            <img src="2.jpg" alt="Говяжий стейк">
+        </div>
+    </div>
+
+    <p class="desc">Сочный мраморный стейк, обжаренный до розовой середины, подаётся с розмарином и морской солью. Приятного аппетита.</p>
+    <div class="price">1.450 Руб <small>/ 300 г</small></div>
+    <button class="order" type="button" id="order">Добавить в корзину</button>
+    <div class="note" id="note"></div>
+</div>
+
+<script>
+/* ---------- капли крови ---------- */
+(function(){
+    var box = document.getElementById('drips');
+    for (var i = 0; i < 16; i++) {
+        var d = document.createElement('span');
+        d.className = 'drip';
+        d.style.left = (Math.random()*98) + '%';
+        d.style.setProperty('--h', (30 + Math.random()*130) + 'px');
+        d.style.setProperty('--t', (5 + Math.random()*6) + 's');
+        d.style.setProperty('--d', (-Math.random()*10) + 's');
+        box.appendChild(d);
+    }
+})();
+
+/* ---------- музыка ----------
+   1) если рядом лежит файл music.mp3 — играет он;
+   2) если файла нет — включается мрачный дрон, синтезированный прямо в браузере. */
+var soundOn = false, mp3 = null, synth = null;
+
+function startSynth(){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    var ctx = new AC();
+    var master = ctx.createGain();
+    master.gain.value = 0;
+    master.gain.linearRampToValueAtTime(0.5, ctx.currentTime + 6);
+    master.connect(ctx.destination);
+
+    var filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass'; filter.frequency.value = 280; filter.Q.value = 4;
+    filter.connect(master);
+
+    // тёмный аккорд с малой секундой — тревожный
+    [55, 55.6, 58.27, 82.41, 110.3].forEach(function(f, i){
+        var o = ctx.createOscillator();
+        o.type = i < 3 ? 'sawtooth' : 'triangle';
+        o.frequency.value = f;
+        var g = ctx.createGain(); g.gain.value = i < 3 ? 0.18 : 0.1;
+        o.connect(g); g.connect(filter); o.start();
+    });
+    // медленное «дыхание» фильтра
+    var lfo = ctx.createOscillator(), lg = ctx.createGain();
+    lfo.frequency.value = 0.07; lg.gain.value = 140;
+    lfo.connect(lg); lg.connect(filter.frequency); lfo.start();
+
+    // сердцебиение
+    function beat(){
+        var t = ctx.currentTime;
+        [0, 0.28].forEach(function(off, k){
+            var o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(70, t + off);
+            o.frequency.exponentialRampToValueAtTime(34, t + off + 0.2);
+            g.gain.setValueAtTime(0.0001, t + off);
+            g.gain.exponentialRampToValueAtTime(k ? 0.35 : 0.6, t + off + 0.03);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + off + 0.3);
+            o.connect(g); g.connect(master); o.start(t + off); o.stop(t + off + 0.4);
+        });
+    }
+    var beatTimer = setInterval(beat, 2200);
+
+    // редкий высокий «скрип»
+    function whisper(){
+        var t = ctx.currentTime;
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine';
+        var f = 1400 + Math.random()*900;
+        o.frequency.setValueAtTime(f, t);
+        o.frequency.linearRampToValueAtTime(f * 0.93, t + 4);
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(0.02, t + 2);
+        g.gain.linearRampToValueAtTime(0, t + 4);
+        o.connect(g); g.connect(master); o.start(t); o.stop(t + 4.2);
+        setTimeout(whisper, 8000 + Math.random()*9000);
+    }
+    setTimeout(whisper, 5000);
+
+    synth = { ctx: ctx, timer: beatTimer };
+}
+
+function startMusic(){
+    soundOn = true;
+    mp3 = new Audio('music.mp3');
+    mp3.loop = true; mp3.volume = 0.6;
+    var p = mp3.play();
+    if (p && p.catch) {
+        p.catch(function(){ mp3 = null; startSynth(); });   // файла нет — синтезируем
+    }
+}
+
+function setSound(on){
+    soundOn = on;
+    document.getElementById('sound').textContent = on ? '♪ Звук: вкл' : '♪ Звук: выкл';
+    if (mp3) { on ? mp3.play() : mp3.pause(); }
+    if (synth) { on ? synth.ctx.resume() : synth.ctx.suspend(); }
+}
+
+document.getElementById('enter').addEventListener('click', function(){
+    startMusic();
+    document.getElementById('gate').classList.add('gone');
+});
+document.getElementById('sound').addEventListener('click', function(){ setSound(!soundOn); });
+
+/* ---------- кнопка заказа ---------- */
+var phrases = ['Стол накрыт на двоих.', 'Мы вас ждали.', 'Добавлено. Вино уже дышит.'];
+document.getElementById('order').addEventListener('click', function(){
+    document.getElementById('note').textContent = phrases[Math.floor(Math.random()*phrases.length)];
+});
+</script>
+</body>
+</html>

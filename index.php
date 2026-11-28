@@ -31,7 +31,7 @@ session_start();
     <div class="card">
         
         <div class="img-card">
-            <img src="steak.jpeg" alt="Говяжий стейк средней прожарки">
+            <img src="1.jpeg" alt="Говяжий стейк средней прожарки">
         </div>
         <a href="tovar.php?id=1">
             <div class="card-name">

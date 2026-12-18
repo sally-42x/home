@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="948d7ebfc271bae0" name="yandex-verification">
+<meta content="Сыграйте в захватывающую онлайн-игру про подводный мир и почувствуйте себя настоящим исследователем морских глубин. 
+        Управляйте обитателями океана, открывайте тайны солнечной и глубоководной зон и проходите увлекательные уровни прямо в браузере." name="description"/>
+<title>Аквасфера — Интерактивный Кит</title>
+
+<style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body, html {
+            width: 100%; height: 100%; overflow: hidden;
+            background: #010613; font-family: 'Segoe UI', Roboto, sans-serif;
+            user-select: none; cursor: crosshair;
+        }
+        #ocean-bg {
+            position: fixed; inset: 0; z-index: 1;
+            background: radial-gradient(circle at 50% -15%, #1679ab 0%, #073259 40%, #03132b 75%, #010613 100%);
+        }
+        .god-rays {
+            position: fixed; top: -20%; left: -10%; width: 120%; height: 90%;
+            background: repeating-linear-gradient(105deg,
+                rgba(100, 240, 255, 0) 0%, rgba(100, 240, 255, 0.06) 4%,
+                rgba(100, 240, 255, 0) 8%, rgba(160, 120, 255, 0.04) 12%,
+                rgba(100, 240, 255, 0) 18%);
+            filter: blur(20px); transform-origin: top center;
+            animation: swayRays 14s ease-in-out infinite alternate;
+            z-index: 2; pointer-events: none;
+        }
+        @keyframes swayRays {
+            0% { transform: skewX(-7deg) scaleY(1); opacity: 0.65; }
+            100% { transform: skewX(7deg) scaleY(1.1); opacity: 1; }
+        }
+        canvas { position: fixed; inset: 0; z-index: 3; display: block; }
+        .ui-overlay {
+            position: fixed; bottom: 36px; left: 50%; transform: translateX(-50%);
+            z-index: 4; text-align: center; color: rgba(200, 245, 255, 0.85);
+            pointer-events: none; width: 90%;
+        }
+        .ui-overlay h1 {
+            font-size: 1.2rem; font-weight: 300; letter-spacing: 7px;
+            text-transform: uppercase; margin-bottom: 8px;
+            text-shadow: 0 0 20px rgba(0, 220, 255, 0.7);
+        }
+        .ui-overlay p {
+            font-size: 0.82rem; font-weight: 300; letter-spacing: 1.5px;
+            color: rgba(160, 220, 255, 0.65);
+        }
+        #sound-btn {
+            position: fixed; top: 24px; right: 24px; z-index: 5;
+            background: rgba(10, 40, 75, 0.45);
+            border: 1px solid rgba(100, 230, 255, 0.35);
+            color: #bdf4ff; padding: 10px 18px; border-radius: 30px;
+            font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase;
+            cursor: pointer; backdrop-filter: blur(8px); transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 200, 255, 0.15);
+        }
+        #sound-btn:hover {
+            background: rgba(20, 80, 130, 0.65);
+            box-shadow: 0 0 25px rgba(0, 220, 255, 0.45);
+        }
+    </style>
+</meta><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Главная",
+      "item": "https://sally-42x.github.io/villagebob/index.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Игра",
+      "item": "https://sally-42x.github.io/villagebob/game.html"
+    }
+  ]
+}</script></head>
+<body>
+<div id="ocean-bg"></div>
+<div class="god-rays"></div>
+<canvas id="ocean-canvas"></canvas>
+<button id="sound-btn">🔇 Включить звук глубины</button>
+<div class="ui-overlay">
+<h1 class="logo" href="index.html"> Аквасфера </h1>
+<p>Ведите курсором, чтобы направлять кита • Кликните, чтобы услышать его песню</p>
+<p>Изучите <a href="about.html">научный проект «Аквасфера»</a> и <a href="offers.html">экспедиции и программы обучения</a>.</p></div>
+<script>
+        class OceanAudio {
+            constructor() {
+                this.ctx = null;
+                this.isPlaying = false;
+                this.masterGain = null;
+                this.whaleTimer = null;
+            }
+
+            init() {
+                if (this.ctx) return;
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                this.ctx = new AudioContext();
+                this.masterGain = this.ctx.createGain();
+                this.masterGain.gain.value = 0.7;
+                this.masterGain.connect(this.ctx.destination);
+                this.startDeepAmbience();
+            }
+
+            startDeepAmbience() {
+                const bufferSize = 2 * this.ctx.sampleRate;
+                const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+                const output = noiseBuffer.getChannelData(0);
+                let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+
+                for (let i = 0; i < bufferSize; i++) {
+                    const white = Math.random() * 2 - 1;
+                    b0 = 0.99886 * b0 + white * 0.0555179;
+                    b1 = 0.99332 * b1 + white * 0.0750759;
+                    b2 = 0.96900 * b2 + white * 0.1538520;
+                    b3 = 0.86650 * b3 + white * 0.3104856;
+                    b4 = 0.55000 * b4 + white * 0.5329522;
+                    b5 = -0.7616 * b5 - white * 0.0168980;
+                    output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+                    b6 = white * 0.115926;
+                }
+
+                const whiteNoise = this.ctx.createBufferSource();
+                whiteNoise.buffer = noiseBuffer;
+                whiteNoise.loop = true;
+
+                const filter = this.ctx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.value = 140;
+
+                const gain = this.ctx.createGain();
+                gain.gain.value = 0.85;
+
+                whiteNoise.connect(filter);
+                filter.connect(gain);
+                gain.connect(this.masterGain);
+                whiteNoise.start(0);
+            }
+            playWhaleSong() {
+                if (!this.isPlaying || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                const duration = 2.8 + Math.random() * 2.2;
+
+                const osc1 = this.ctx.createOscillator();
+                const osc2 = this.ctx.createOscillator();
+                const voiceGain = this.ctx.createGain();
+                const filter = this.ctx.createBiquadFilter();
+
+                const startFreq = 130 + Math.random() * 190;
+                const endFreq = startFreq * (0.55 + Math.random() * 0.3);
+
+                osc1.type = 'sine';
+                osc2.type = 'triangle';
+
+                osc1.frequency.setValueAtTime(startFreq, now);
+                osc1.frequency.exponentialRampToValueAtTime(startFreq * 1.15, now + duration * 0.3);
+                osc1.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
+
+                osc2.frequency.setValueAtTime(startFreq * 1.5, now);
+                osc2.frequency.exponentialRampToValueAtTime(endFreq * 1.5, now + duration);
+
+                filter.type = 'lowpass';
+                filter.frequency.value = 600;
+
+                voiceGain.gain.setValueAtTime(0.001, now);
+                voiceGain.gain.exponentialRampToValueAtTime(0.18, now + duration * 0.35);
+                voiceGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+                const delay = this.ctx.createDelay();
+                delay.delayTime.value = 0.45;
+                const feedback = this.ctx.createGain();
+                feedback.gain.value = 0.45;
+
+                osc1.connect(filter);
+                osc2.connect(filter);
+                filter.connect(voiceGain);
+
+                voiceGain.connect(this.masterGain);
+                voiceGain.connect(delay);
+                delay.connect(feedback);
+                feedback.connect(delay);
+                delay.connect(this.masterGain);
+
+                osc1.start(now);
+                osc2.start(now);
+                osc1.stop(now + duration + 0.5);
+                osc2.stop(now + duration + 0.5);
+            }
+
+            toggle() {
+                this.init();
+                if (this.ctx.state === 'suspended') this.ctx.resume();
+
+                this.isPlaying = !this.isPlaying;
+                if (this.isPlaying) {
+                    this.masterGain.gain.setTargetAtTime(0.7, this.ctx.currentTime, 0.3);
+                    this.playWhaleSong();
+                    this.whaleTimer = setInterval(() => {
+                        if (Math.random() > 0.35) this.playWhaleSong();
+                    }, 5500);
+                } else {
+                    this.masterGain.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.3);
+                    clearInterval(this.whaleTimer);
+                }
+                return this.isPlaying;
+            }
+        }
+        const canvas = document.getElementById('ocean-canvas');
+        const ctx = canvas.getContext('2d');
+        const soundBtn = document.getElementById('sound-btn');
+        const audio = new OceanAudio();
+
+        let width, height;
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        const target = { x: width / 2, y: height / 2 };
+        let boost = 0;
+        const ripples = [];
+
+        window.addEventListener('mousemove', e => {
+            target.x = e.clientX;
+            target.y = e.clientY;
+        });
+
+        window.addEventListener('touchmove', e => {
+            const touch = Array.from(e.touches).at(0);
+            if (touch) {
+                target.x = touch.clientX;
+                target.y = touch.clientY;
+            }
+        }, { passive: true });
+
+        window.addEventListener('pointerdown', e => {
+            if (e.target === soundBtn) return;
+            target.x = e.clientX;
+            target.y = e.clientY;
+            boost = 6;
+            const head = whale.segments.at(0);
+            ripples.push({ x: head.x, y: head.y, r: 10, alpha: 0.9 });
+            audio.playWhaleSong();
+        });
+
+        soundBtn.addEventListener('click', () => {
+            const active = audio.toggle();
+            soundBtn.textContent = active ? '🔊 Звук глубины: ВКЛ' : '🔇 Включить звук глубины';
+        });
+        const numSegments = 38;
+        const whale = {
+            segments: Array.from({ length: numSegments }, (_, i) => ({
+                x: width / 2 - i * 8,
+                y: height / 2,
+                angle: 0
+            })),
+            angle: 0,
+            swimPhase: 0
+        };
+
+        function getBodyWidth(i) {
+            const t = i / numSegments;
+            if (t < 0.22) return Math.sin((t / 0.22) * (Math.PI / 2)) * 34;
+            if (t < 0.75) return 34 * (1 - (t - 0.22) / 0.58);
+            return Math.max(2, 6 * (1 - (t - 0.75) / 0.25));
+        }
+
+        const colors = ['#00f5d4', '#00bbf9', '#9b5de5', '#f15bb5', '#fee440'];
+        const particles = Array.from({ length: 110 }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            size: Math.random() * 2.8 + 0.8,
+            speedY: -(Math.random() * 0.4 + 0.1),
+            speedX: (Math.random() - 0.5) * 0.3,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: Math.random() * 0.8 + 0.2,
+            pulse: Math.random() * Math.PI * 2
+        }));
+        const bubbles = [];
+
+        function update() {
+            const head = whale.segments.at(0);
+            const dx = target.x - head.x;
+            const dy = target.y - head.y;
+            const dist = Math.hypot(dx, dy);
+
+            const desiredAngle = Math.atan2(dy, dx);
+            let diff = desiredAngle - whale.angle;
+            while (diff < -Math.PI) diff += Math.PI * 2;
+            while (diff > Math.PI) diff -= Math.PI * 2;
+            whale.angle += diff * 0.045;
+
+            if (boost > 0) boost *= 0.94;
+            const currentSpeed = Math.min(5.5, Math.max(1.8, dist * 0.015)) + boost;
+            whale.swimPhase += 0.06 + currentSpeed * 0.012;
+
+            head.x += Math.cos(whale.angle) * currentSpeed;
+            head.y += Math.sin(whale.angle) * currentSpeed;
+            head.angle = whale.angle;
+
+            const segLength = 7.5;
+            for (let i = 1; i < numSegments; i++) {
+                const prev = whale.segments.at(i - 1);
+                const curr = whale.segments.at(i);
+                const wave = Math.sin(whale.swimPhase - i * 0.22) * (i * 0.14);
+                const perpAngle = prev.angle + Math.PI / 2;
+
+                curr.angle = Math.atan2(prev.y - curr.y, prev.x - curr.x);
+                curr.x = prev.x - Math.cos(prev.angle) * segLength + Math.cos(perpAngle) * wave * 0.15;
+                curr.y = prev.y - Math.sin(prev.angle) * segLength + Math.sin(perpAngle) * wave * 0.15;
+            }
+
+            if (Math.random() < 0.25) {
+                const blowhole = whale.segments.at(4);
+                bubbles.push({
+                    x: blowhole.x + (Math.random() - 0.5) * 10,
+                    y: blowhole.y,
+                    r: Math.random() * 3.5 + 1.5,
+                    speed: Math.random() * 1.5 + 1,
+                    alpha: 0.7
+                });
+            }
+        }
+        function drawWhale() {
+            ctx.save();
+            ctx.shadowBlur = 28;
+            ctx.shadowColor = 'rgba(0, 225, 255, 0.55)';
+
+            // Грудные плавники
+            const finSeg = whale.segments.at(8);
+            const finFlap = Math.sin(whale.swimPhase - 1.2) * 0.25;
+            [-1, 1].forEach(side => {
+                ctx.save();
+                ctx.translate(finSeg.x, finSeg.y);
+                ctx.rotate(finSeg.angle + side * (1.15 + finFlap));
+
+                const finGrad = ctx.createLinearGradient(0, 0, 75, 0);
+                finGrad.addColorStop(0, '#0a4f7a');
+                finGrad.addColorStop(1, '#00f5d4');
+
+                ctx.fillStyle = finGrad;
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.quadraticCurveTo(35, side * -18, 82, side * 8);
+                ctx.quadraticCurveTo(40, side * 22, 0, side * 12);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            });
+
+            // Хвост
+            const tailSeg = whale.segments.at(-1);
+            ctx.save();
+            ctx.translate(tailSeg.x, tailSeg.y);
+            ctx.rotate(tailSeg.angle);
+            const tailGrad = ctx.createLinearGradient(0, -45, 0, 45);
+            tailGrad.addColorStop(0, '#9b5de5');
+            tailGrad.addColorStop(0.5, '#00bbf9');
+            tailGrad.addColorStop(1, '#9b5de5');
+            ctx.fillStyle = tailGrad;
+
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.quadraticCurveTo(-18, -32, -36, -48);
+            ctx.quadraticCurveTo(-18, -12, -14, 0);
+            ctx.quadraticCurveTo(-18, 12, -36, 48);
+            ctx.quadraticCurveTo(-18, 32, 0, 0);
+            ctx.fill();
+            ctx.restore();
+
+            // Тело
+            const leftPoints = [], rightPoints = [];
+            for (let i = 0; i < numSegments; i++) {
+                const s = whale.segments.at(i);
+                const w = getBodyWidth(i);
+                leftPoints.push({ x: s.x + Math.cos(s.angle - Math.PI / 2) * w, y: s.y + Math.sin(s.angle - Math.PI / 2) * w });
+                rightPoints.push({ x: s.x + Math.cos(s.angle + Math.PI / 2) * w, y: s.y + Math.sin(s.angle + Math.PI / 2) * w });
+            }
+
+            const head = whale.segments.at(0);
+            const bodyGrad = ctx.createLinearGradient(head.x, head.y, tailSeg.x, tailSeg.y);
+            bodyGrad.addColorStop(0, '#1982c4');
+            bodyGrad.addColorStop(0.45, '#00bbf9');
+            bodyGrad.addColorStop(0.85, '#6a4c93');
+            bodyGrad.addColorStop(1, '#00f5d4');
+
+            ctx.fillStyle = bodyGrad;
+            ctx.beginPath();
+            const firstLeft = leftPoints.at(0);
+            ctx.moveTo(firstLeft.x, firstLeft.y);
+            for (let i = 1; i < leftPoints.length; i++) {
+                const pt = leftPoints.at(i);
+                ctx.lineTo(pt.x, pt.y);
+            }
+            for (let i = rightPoints.length - 1; i >= 0; i--) {
+                const pt = rightPoints.at(i);
+                ctx.lineTo(pt.x, pt.y);
+            }
+            ctx.closePath();
+            ctx.fill();
+
+            // Светящиеся точки на спине
+            for (let i = 3; i < 24; i += 2) {
+                const s = whale.segments.at(i);
+                const glowAlpha = 0.4 + Math.sin(whale.swimPhase - i * 0.4) * 0.35;
+                ctx.fillStyle = `rgba(140, 255, 245, ${glowAlpha})`;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, getBodyWidth(i) * 0.22, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.restore();
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+
+            particles.forEach(p => {
+                p.y += p.speedY; p.x += p.speedX; p.pulse += 0.04;
+                if (p.y < 0) p.y = height;
+                if (p.x < 0) p.x = width;
+                if (p.x > width) p.x = 0;
+
+                ctx.save();
+                ctx.globalAlpha = p.alpha * (0.6 + Math.sin(p.pulse) * 0.4);
+                ctx.shadowBlur = 10; ctx.shadowColor = p.color; ctx.fillStyle = p.color;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+                ctx.restore();
+            });
+
+            for (let i = bubbles.length - 1; i >= 0; i--) {
+                const b = bubbles.at(i);
+                b.y -= b.speed; b.x += Math.sin(b.y * 0.05) * 0.5; b.alpha -= 0.005;
+                if (b.alpha <= 0) { bubbles.splice(i, 1); continue; }
+                ctx.strokeStyle = `rgba(180, 245, 255, ${b.alpha})`;
+                ctx.lineWidth = 1.2;
+                ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.stroke();
+            }
+
+            for (let i = ripples.length - 1; i >= 0; i--) {
+                const rip = ripples.at(i);
+                rip.r += 4.5; rip.alpha -= 0.015;
+                if (rip.alpha <= 0) { ripples.splice(i, 1); continue; }
+                ctx.strokeStyle = `rgba(0, 245, 212, ${rip.alpha})`;
+                ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.arc(rip.x, rip.y, rip.r, 0, Math.PI * 2); ctx.stroke();
+            }
+
+            update();
+            drawWhale();
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+</html>

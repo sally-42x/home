@@ -1,93 +1,556 @@
-    <!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html>
+
+<html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="kr.css">
-    <link rel="preconnect" href="https://googleapis.com">
-    <meta name="google-site-verification" content="BM28eWaZoDSi2pwSheGH_ZRUaB--6nlUJXyJ3_mNFDM" />
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
-<link href="https://googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap" rel="stylesheet">
-<link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
-<link href="https://googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Philosopher:ital,wght@0,400;0,700;1,400;1,700&family=Roboto+Serif:ital,opsz,wght@0,8..144,100..900;1,8..144,100..900&display=swap" rel="stylesheet">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Birthstone&family=Roboto+Serif:ital,opsz,wght@0,8..144,100..900;1,8..144,100..900&display=swap" rel="stylesheet">
-</head>
-<body class="katalog">
-
-    
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Подводный мир — Аквасфера" property="og:title">
+<meta content="Яркое путешествие по коралловым рифам, солнечным лагунам и загадочным глубинам океана. Исследуйте морскую природу и открывайте маршруты." property="og:description">
+<meta content="website" property="og:type"/>
+<meta content="https://github.io" property="og:url"/>
+<meta content="https://github.io" property="og:image"/>
+<meta content="Аквасфера" property="og:site_name"/>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Аквасфера","url":"https://sally-42x.github.io/villagebob/"}
+</script>
+<title>Подводный мир — Аквасфера</title>
+<meta content="Исследуйте подводный мир вместе с Аквасферой: коралловые рифы, океанические глубины, экспедиции и интересные открытия." name="description"/>
+<link href="style.css?v=3" rel="stylesheet"/>
+<link href="https://cloudflare.com" rel="stylesheet"/>
+</meta></meta><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Главная",
+      "item": "https://sally-42x.github.io/villagebob/index.html"
+    }
+  ]
+}</script></head>
+<body>
+<canvas id="bg-canvas"></canvas>
 <header>
-    <div class="header-zero">
-        <menu>
-            <a href="">О нас</a>
-            <a href="">Рецепты</a>
-            <a href="">Контакты</a>
-        </menu>
-    </div>
-    <div class="header-one">
-        <div class="logog">
-            <div class="olen">
-            <img src="logo.png" alt="ОЛЕНЬ">
-            </div>
-            <a href="katalog.php" class="logo">Viande</a>
-        </div>
-
-        <!--<div class="katal-btn">
-            <button type="button">Каталог</button>
-        </div> -->
-        
-        <div class="hohh">
-            <span>Продажа стейков с доставкой по всему миру</span>
-            <span class="telefon">Ежедневно с 10:00 до 22:00</span>
-        </div>
-
-        <div class="chtyki">
-           <!-- <a href=""><img src="" alt="корзина"></a> -->
-           <a href="profile.html"><img src="profile.png" alt="профиль"></a>
-        </div>
-        
-        <div class="three-header">
-        <a href="" class="account"></a>
-        <a href="" class="korzina"></a>
-    </div>
-    </div>
-    <div class="header-two">
-        
-    </div>
-
-    
-</header>
-
-
-    <!-- 1. Нарезанный стейк на доске -->
-    <div class="card">
-        
-        <div class="img-card">
-            <img src="1.jpeg" alt="Говяжий стейк средней прожарки">
-        </div>
-        <a href="tovar.html?id=1">
-            <div class="card-name">
-                    <span>Вероника Калашникова</span>
-            </div></a>
-
-        <div class="card-dp">
-            <span class="desc">Сочный мраморный стейк, обжаренный до розовой середины, подаётся с розмарином и морской солью.</span>
-            <span class="price">1.450 Руб/<span class="kg">300 г</span></span>
-        </div>
-
-        <div class="card-button">
-            <button type="button">Добавить в корзину</button>
-        </div>
-    </div>
-
+<a class="logo" href="index.html">Аквасфера</a>
+<nav>
+<ul>
+<li><a class="active" href="index.html">Главная</a></li>
+<li><a href="about.html">О нас</a></li>
+<li><a href="offers.html">Предложения</a></li>
+<li><a href="contacts.html">Контакты</a></li>
+<li><a href="game.html">Игра</a></li>
+<li class="dropdown">
+<a href="#">Выбор ▾</a>
+<div class="dropdown-menu">
+<a href="sunlight.html">Солнечная зона (0–200 м)</a>
+<a href="deep.html">Глубоководная зона (более 200 м)</a>
 </div>
-    </div>
+</li>
+</ul>
+</nav>
+</header>
+<main>
+<section class="hero-overlay">
+<h1>Добро пожаловать в мир «Аквасферы»</h1>
+<p>Яркое путешествие по коралловым рифам, солнечным лагунам и загадочным глубинам океана. Исследуйте морскую природу, открывайте маршруты и заглядывайте в нашу интерактивную игру.</p>
+<a class="btn" href="offers.html">Смотреть экспедиции и курсы</a>
+</section>
+</main>
+<link href="https://cloudflare.com" rel="stylesheet"/>
+<section class="gallery-section">
+<div class="simple-gallery">
+<div>
+<p>Рыба-гадюка</p>
+<a class="example-image-link" data-lightbox="examplegroup" href="riba-gadyka.jpg" title="Глубоководная хищная рыба с длинными игольчатыми зубами">
+<img alt="Рыба гадюка" src="riba-gadyka.jpg" title="Глубоководная хищная рыба с длинными игольчатыми зубами"/>
+</a>
+</div>
+<div>
+<p>Личинка пятнистой камбалы</p>
+<a class="example-image-link" data-lightbox="examplegroup" href="lischinka-pyatnistoi-kamboli.jpg" title="Прозрачное тело и длинные отростки маскируют её под сифонофор">
+<img alt="Личинка пятнистой камбалы" src="lischinka-pyatnistoi-kamboli.jpg" title="Прозрачное тело и длинные отростки маскируют её под сифонофор"/>
+</a>
+</div>
+<div>
+<p>Алмазный кальмар</p>
+<a class="example-image-link" data-lightbox="examplegroup" href="almazniy-kalmar.jpg" title="Головоногий моллюск, чьё прозрачное тело усеяно пигментными клетками">
+<img alt="Алмазный кальмар" src="almazniy-kalmar.jpg" title="Головоногий моллюск, чьё прозрачное тело усеяно пигментными клетками"/>
+</a>
+</div>
+<div>
+<p>Ходульный бентозавр (рыба-тренога)</p>
+<a class="example-image-link" data-lightbox="examplegroup" href="hodulniy-bentozavr.jpg" title="Глубоководная рыба, опирающаяся на дно удлинёнными лучами плавников">
+<img alt="Ходульный бентозавр (рыба-тренога)" src="hodulniy-bentozavr.jpg" title="Глубоководная рыба, опирающаяся на дно удлинёнными лучами плавников"/>
+</a>
+</div>
+<div>
+<p>Глубоководный удильщик</p>
+<a class="example-image-link" data-lightbox="examplegroup" href="glubokovodniy-udilshchik.jpg" title="Глубоководный хищник со светящейся эской-удочкой на голове">
+<img alt="Глубоководный удильщик (морской чёрт)" src="glubokovodniy-udilshchik.jpg" title="Глубоководный хищник со светящейся эской-удочкой на голове"/>
+</a>
+</div>
+<div>
+<p>Малоротая макропинна</p>
+<a class="example-image-link" data-lightbox="examplegroup" href="malorotaya-makropinna.jpg" title="Рыба с прозрачной головой, внутри которой видны трубчатые зелёные глаза">
+<img alt="Малоротая макропинна (бочкоглаз)" src="malorotaya-makropinna.jpg" title="Рыба с прозрачной головой, внутри которой видны трубчатые зелёные глаза"/>
+</a>
+</div>
+<div>
+<p>Морской ангел</p>
+<a class="example-image-link" data-lightbox="examplegroup" href="morskoy-angel.jpg" title="Хищный брюхоногий моллюск из холодных вод с выростами-крыльями">
+<img alt="Морской ангел" src="morskoy-angel.jpg" title="Хищный брюхоногий моллюск из холодных вод с выростами-крыльями"/>
+</a>
+</div>
+<div>
+<p>Фантазийный морской обитатель</p>
+<a class="example-image-link" data-lightbox="examplegroup" href="vimishlennoe-sushchestvo.jpg" title="Фантазийное морское животное, смесь ракообразного и морского петуха">
+<img alt="Вымышленное морское существо" src="vimishlennoe-sushchestvo.jpg" title="Фантазийное морское животное, смесь ракообразного и морского петуха"/>
+</a>
+</div>
+<div>
+<p>Пелагический червь</p>
+<a class="example-image-link" data-lightbox="examplegroup" href="pelagicheskiy-cherv.jpg" title="Полупрозрачный свободноплавающий морской многощетинковый червь">
+<img alt="Пелагический многощетинковый червь" src="pelagicheskiy-cherv.jpg" title="Полупрозрачный свободноплавающий морской многощетинковый червь"/>
+</a>
+</div>
+<div>
+<p>Тихоокеанская морская крапива</p>
+<a class="example-image-link" data-lightbox="examplegroup" href="tihookeanskaya-morskaya-krapiva.jpg" title="Сцифоидная медуза с тёмными полосами на куполе и длинными щупальцами">
+<img alt="Тихоокеанская морская крапива" src="tihookeanskaya-morskaya-krapiva.jpg" title="Сцифоидная медуза с тёмными полосами на куполе и длинными щупальцами"/>
+</a>
+</div>
+<div>
+<p>Рыба-телескоп</p>
+<a class="example-image-link" data-lightbox="examplegroup" href="riba-teleskop.jpg" title="Хищная рыба с трубчатыми глазами, способная заглатывать добычу крупнее себя">
+<img alt="Рыба-телескоп (гигантура)" src="riba-teleskop.jpg" title="Хищная рыба с трубчатыми глазами, способная заглатывать добычу крупнее себя"/>
+</a>
+</div>
+<div>
+<p>Медведь-сёрфер на белой акуле</p>
+<a class="example-image-link" data-lightbox="examplegroup" href="medved-serfer.jpg" title="Бурый медведь с автоматом Томпсона и сигарой едет по волне на белой акуле">
+<img alt="Медведь-сёрфер на акуле" src="medved-serfer.jpg" title="Бурый медведь с автоматом Томпсона и сигарой едет по волне на белой акуле"/>
+</a>
+</div>
+<div>
+<p>Рыба-капля</p>
+<a class="example-image-link" data-lightbox="examplegroup" href="riba-kaplya.jpg" title="Глубоководная донная рыба семейства психролютовых с желеобразным телом">
+<img alt="Рыба-капля" src="riba-kaplya.jpg" title="Глубоководная донная рыба семейства психролютовых с желеобразным телом"/>
+</a>
+</div>
+<div>
+<p>Рыба-пёс</p>
+<a class="example-image-link" data-lightbox="examplegroup" href="sobaka-ytonyla.jpg" title="Фантазийное морское существо с телом рыбы и головой собаки">
+<img alt="Фантазийная рыба-пёс" src="sobaka-ytonyla.jpg" title="Фантазийное морское существо с телом рыбы и головой собаки"/>
+</a>
+</div>
+<div>
+<p>Сельдяной король</p>
+<a class="example-image-link" data-lightbox="examplegroup" href="seldyanoy-korol.jpg" title="Лучепёрая рыба с ярким красным спинным плавником в виде короны">
+<img alt="Сельдяной король (ремень-рыба)" src="seldyanoy-korol.jpg" title="Лучепёрая рыба с ярким красным спинным плавником в виде короны"/>
+</a>
+</div>
+</div><p>
+  Подробнее об изучении Мирового океана читайте на портале, где собраны 
+  <a href="https://ocean.ru" rel="noopener" target="_blank">научные исследования Института океанологии РАН</a>.
+</p>
+</section>
+<footer>
+    © 2026 Проект «Аквасфера». Исследование и сохранение подводного мира
+
+  </footer>
+<!-- === БЛОК 6: JAVASCRIPTРЫБЫ === -->
+<script>
+(() => {
+  const canvas = document.createElement('canvas');
+  canvas.id = 'abyss-canvas';
+  document.body.prepend(canvas);
+  const ctx = canvas.getContext('2d');
+
+  let width = (canvas.width = window.innerWidth);
+  let height = (canvas.height = window.innerHeight);
+
+  const mouse = { x: -1000, y: -1000, active: false };
+  window.addEventListener('mousemove', (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+    mouse.active = true;
+  });
+  window.addEventListener('mouseleave', () => {
+    mouse.active = false;
+  });
+
+  window.addEventListener('resize', () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  });
+
+  const particles = Array.from({ length: 95 }, () => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    r: Math.random() * 1.8 + 0.4,
+    vx: (Math.random() - 0.5) * 0.25,
+    vy: Math.random() * 0.35 + 0.1,
+    alpha: Math.random() * 0.6 + 0.2,
+    pulseSpeed: Math.random() * 0.03 + 0.01,
+    phase: Math.random() * Math.PI * 2,
+    color: Math.random() > 0.25 ? '125, 249, 255' : '180, 145, 255'
+  }));
+  class LanternFish {
+    constructor() {
+      this.reset(true);
+    }
+    reset(initial = false) {
+      this.dir = Math.random() > 0.5 ? 1 : -1;
+      this.scale = Math.random() * 0.55 + 0.55;
+      this.x = initial
+        ? Math.random() * width
+        : this.dir === 1 ? -120 : width + 120;
+      this.y = Math.random() * height * 0.85 + height * 0.08;
+      this.speed = (Math.random() * 0.7 + 0.45) * this.dir;
+      this.phase = Math.random() * Math.PI * 2;
+      this.hue = Math.random() > 0.3 ? 190 : 215;
+    }
+    update(t) {
+      this.x += this.speed;
+      this.y += Math.sin(t * 0.0015 + this.phase) * 0.28;
+
+      if (mouse.active) {
+        const dx = this.x - mouse.x;
+        const dy = this.y - mouse.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 140) {
+          this.x += (dx / dist) * 1.1;
+          this.y += (dy / dist) * 0.8;
+        }
+      }
+
+      if ((this.dir === 1 && this.x > width + 150) || (this.dir === -1 && this.x < -150)) {
+        this.reset(false);
+      }
+    }
+    draw(t) {
+      const tailSwing = Math.sin(t * 0.008 + this.phase) * 9;
+      ctx.save();
+      ctx.translate(this.x, this.y);
+      ctx.scale(this.dir * this.scale, this.scale);
+
+      const aura = ctx.createRadialGradient(0, 0, 5, 0, 0, 65);
+      aura.addColorStop(0, `hsla(${this.hue}, 100%, 60%, 0.14)`);
+      aura.addColorStop(1, 'transparent');
+      ctx.fillStyle = aura;
+      ctx.beginPath();
+      ctx.arc(0, 0, 65, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = `hsla(${this.hue}, 90%, 70%, 0.25)`;
+      ctx.beginPath();
+      ctx.moveTo(-36, 0);
+      ctx.quadraticCurveTo(-52, -16 + tailSwing * 0.5, -62, -14 + tailSwing);
+      ctx.quadraticCurveTo(-50, tailSwing * 0.4, -62, 14 + tailSwing);
+      ctx.quadraticCurveTo(-52, 16 + tailSwing * 0.5, -36, 0);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(-6, -11);
+      ctx.quadraticCurveTo(-16, -24, -24, -10);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(-4, 10);
+      ctx.quadraticCurveTo(-14, 21, -22, 9);
+      ctx.fill();
+
+      const bodyGrad = ctx.createLinearGradient(0, -14, 0, 14);
+      bodyGrad.addColorStop(0, '#071c2c');
+      bodyGrad.addColorStop(0.55, '#0f3b57');
+      bodyGrad.addColorStop(1, '#2689a8');
+
+      ctx.fillStyle = bodyGrad;
+      ctx.beginPath();
+      ctx.moveTo(42, 0);
+      ctx.bezierCurveTo(25, -15, -15, -14, -38, 0);
+      ctx.bezierCurveTo(-15, 14, 25, 15, 42, 0);
+      ctx.fill();
+
+      ctx.strokeStyle = `hsla(${this.hue}, 100%, 75%, 0.45)`;
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+
+      for (let i = -24; i <= 20; i += 7) {
+        const glow = 0.55 + 0.45 * Math.sin(t * 0.006 + i + this.phase);
+        ctx.fillStyle = `rgba(125, 249, 255, ${glow})`;
+        ctx.shadowColor = '#00f0ff';
+        ctx.shadowBlur = 8;
+        ctx.beginPath();
+        ctx.arc(i, 7 - Math.abs(i) * 0.12, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.shadowBlur = 0;
+
+      ctx.fillStyle = '#030b12';
+      ctx.beginPath();
+      ctx.arc(27, -2, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(160, 245, 255, 0.85)';
+      ctx.beginPath();
+      ctx.arc(28.2, -3.2, 1.7, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+  }
+  class AnglerFish {
+    constructor() {
+      this.reset(true);
+    }
+    reset(initial = false) {
+      this.dir = Math.random() > 0.5 ? 1 : -1;
+      this.scale = Math.random() * 0.35 + 0.75;
+      this.x = initial
+        ? Math.random() * width
+        : this.dir === 1 ? -200 : width + 200;
+      this.y = height * (0.45 + Math.random() * 0.42);
+      this.speed = (Math.random() * 0.32 + 0.22) * this.dir;
+      this.phase = Math.random() * Math.PI * 2;
+    }
+    update(t) {
+      this.x += this.speed;
+      this.y += Math.sin(t * 0.001 + this.phase) * 0.22;
+      if ((this.dir === 1 && this.x > width + 220) || (this.dir === -1 && this.x < -220)) {
+        this.reset(false);
+      }
+    }
+    draw(t) {
+      const tail = Math.sin(t * 0.0045 + this.phase) * 10;
+      const lureBob = Math.sin(t * 0.005 + this.phase) * 6;
+
+      ctx.save();
+      ctx.translate(this.x, this.y);
+      ctx.scale(this.dir * this.scale, this.scale);
+
+      ctx.fillStyle = 'rgba(18, 35, 52, 0.65)';
+      ctx.strokeStyle = 'rgba(90, 170, 200, 0.25)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(-48, 2);
+      ctx.lineTo(-76, -18 + tail);
+      ctx.quadraticCurveTo(-68, tail * 0.5, -76, 20 + tail);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      const bodyGrad = ctx.createRadialGradient(10, -5, 8, -5, 5, 65);
+      bodyGrad.addColorStop(0, '#16293a');
+      bodyGrad.addColorStop(0.65, '#09131d');
+      bodyGrad.addColorStop(1, '#04090f');
+
+      ctx.fillStyle = bodyGrad;
+      ctx.beginPath();
+      ctx.moveTo(46, 8);
+      ctx.bezierCurveTo(44, -26, -12, -32, -52, 2);
+      ctx.bezierCurveTo(-20, 32, 26, 30, 46, 14);
+      ctx.lineTo(30, 8);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(215, 245, 255, 0.75)';
+      [32, 36, 40].forEach((tx) => {
+        ctx.beginPath();
+        ctx.moveTo(tx, 7);
+        ctx.lineTo(tx + 1.5, 12);
+        ctx.lineTo(tx + 3, 7);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(tx - 1, 14);
+        ctx.lineTo(tx + 0.5, 9);
+        ctx.lineTo(tx + 2, 14);
+        ctx.fill();
+      });
+
+      const lureX = 64;
+      const lureY = -16 + lureBob;
+      ctx.strokeStyle = 'rgba(160, 220, 240, 0.55)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(26, -19);
+      ctx.quadraticCurveTo(48, -38, lureX, lureY);
+      ctx.stroke();
+
+      const lightGrad = ctx.createRadialGradient(lureX, lureY, 1, lureX, lureY, 58);
+      lightGrad.addColorStop(0, 'rgba(255, 245, 200, 0.95)');
+      lightGrad.addColorStop(0.2, 'rgba(255, 190, 85, 0.45)');
+      lightGrad.addColorStop(0.55, 'rgba(0, 240, 255, 0.14)');
+      lightGrad.addColorStop(1, 'transparent');
+
+      ctx.fillStyle = lightGrad;
+      ctx.beginPath();
+      ctx.arc(lureX, lureY, 58, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#fff9db';
+      ctx.beginPath();
+      ctx.arc(lureX, lureY, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(130, 230, 255, 0.7)';
+      ctx.beginPath();
+      ctx.arc(28, -4, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+  }
+  class Jellyfish {
+    constructor() {
+      this.x = Math.random() * width;
+      this.y = Math.random() * height;
+      this.scale = Math.random() * 0.5 + 0.55;
+      this.phase = Math.random() * Math.PI * 2;
+      this.speedY = Math.random() * 0.25 + 0.15;
+    }
+    update(t) {
+      const pulse = Math.sin(t * 0.0025 + this.phase);
+      this.y -= this.speedY + Math.max(0, pulse) * 0.25;
+      this.x += Math.sin(t * 0.001 + this.phase) * 0.2;
+      if (this.y < -120) {
+        this.y = height + 100;
+        this.x = Math.random() * width;
+      }
+    }
+    draw(t) {
+      const pulse = Math.sin(t * 0.0025 + this.phase);
+      const bellW = (24 - pulse * 4) * this.scale;
+      const bellH = (18 + pulse * 3) * this.scale;
+
+      ctx.save();
+      ctx.translate(this.x, this.y);
+
+      for (let i = -2; i <= 2; i++) {
+        ctx.strokeStyle = 'rgba(157, 123, 255, 0.28)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        const startX = i * (bellW * 0.28);
+        ctx.moveTo(startX, 2);
+        const sway = Math.sin(t * 0.003 + i + this.phase) * 10;
+        ctx.quadraticCurveTo(startX + sway, 28 * this.scale, startX - sway * 0.6, 56 * this.scale);
+        ctx.stroke();
+      }
+
+      const grad = ctx.createRadialGradient(0, -bellH * 0.4, 2, 0, 0, bellW * 1.2);
+      grad.addColorStop(0, 'rgba(190, 160, 255, 0.55)');
+      grad.addColorStop(0.6, 'rgba(0, 240, 255, 0.22)');
+      grad.addColorStop(1, 'rgba(0, 240, 255, 0.02)');
+
+      ctx.fillStyle = grad;
+      ctx.strokeStyle = 'rgba(125, 249, 255, 0.45)';
+      ctx.lineWidth = 1.2;
+
+      ctx.beginPath();
+      ctx.arc(0, 0, bellW, Math.PI, 0);
+      ctx.quadraticCurveTo(0, 5, -bellW, 0);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.restore();
+    }
+  }
+  const lanternFishes = Array.from({ length: 11 }, () => new LanternFish());
+  const anglerFishes = Array.from({ length: 2 }, () => new AnglerFish());
+  const jellies = Array.from({ length: 4 }, () => new Jellyfish());
+
+  function animate(t) {
+    ctx.clearRect(0, 0, width, height);
+
+    particles.forEach((p) => {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.y > height) p.y = -5;
+      if (p.x > width) p.x = 0;
+      if (p.x < 0) p.x = width;
+
+      const a = p.alpha * (0.65 + 0.35 * Math.sin(t * p.pulseSpeed + p.phase));
+      ctx.fillStyle = `rgba(${p.color}, ${a})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    jellies.forEach((j) => {
+      j.update(t);
+      j.draw(t);
+    });
+
+    lanternFishes.forEach((f) => {
+      f.update(t);
+      f.draw(t);
+    });
+
+    anglerFishes.forEach((a) => {
+      a.update(t);
+      a.draw(t);
+    });
+
+    requestAnimationFrame(animate);
+  }
+
+  requestAnimationFrame(animate);
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Аквасфера",
+  "alternateName": "Подводный мир — Аквасфера",
+  "url": "https://sally-42x.github.io/villagebob/",
+  "description": "Научно-популярный портал о подводном мире, экспедициях, дайвинг-турах и сохранении морских экосистем.",
+  "inLanguage": "ru"
+}
+</script>
+<script src="https://cloudflare.com"></script>
+<div class="lightbox-modal" id="imageModal">
+<button class="lightbox-close" id="closeModalBtn" title="Закрыть" type="button">×</button>
+<img alt="" class="lightbox-content" id="modalImg"/>
+<div class="lightbox-caption" id="modalCaption"></div>
+</div>
+<script>
+  const modal = document.getElementById('imageModal');
+  const modalImg = document.getElementById('modalImg');
+  const modalCaption = document.getElementById('modalCaption');
+  const closeBtn = document.getElementById('closeModalBtn');
+
+  // Открытие картинки по клику на ссылку в галерее
+  document.querySelectorAll('.example-image-link').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      modalImg.src = this.getAttribute('href');
+      modalImg.alt = this.querySelector('img')?.alt || '';
+      modalCaption.textContent = this.getAttribute('title') || '';
+      modal.classList.add('active');
+    });
+  });
+
+  // Закрытие по кнопке «×»
+  closeBtn.addEventListener('click', () => {
+    modal.classList.remove('active');
+  });
+
+  // Закрытие при клике на тёмный фон вокруг картинки
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      modal.classList.remove('active');
+    }
+  });
+
+  // Закрытие по клавише Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      modal.classList.remove('active');
+    }
+  });
+</script>
 </body>
 </html>
- 
